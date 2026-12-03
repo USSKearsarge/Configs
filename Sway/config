@@ -5,8 +5,8 @@
 # Read `man 5 sway` for a complete reference.
 
 ### Variables
-exec /usr/lib/polkit-kde-authentication-agent-1
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec /usr/libexec/polkit-kde-authentication-agent-1
 #
 # Logo key. Use Mod1 for Alt.
 set $mod Mod4
@@ -268,7 +268,5 @@ exec pipewire-pulse
 #    scroll_method two_finger
 #    tap enabled
 #}
-
-exec /usr/libexec/lxqt-policykit-agent
 
 
