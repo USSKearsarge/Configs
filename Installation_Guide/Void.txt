@@ -5,7 +5,7 @@ sudo ln -s /etc/sv/NetworkManager /var/service/
 sudo xbps-install -S pipewire wireplumber pipewire-pulse pavucontrol alsa-pipewire alsa-utils easyeffects
 
 //Polkit
-sudo xbps-install -S polkit lxqt-policykit
+sudo xbps-install -S polkit
 
 sudo ln -s /etc/sv/polkitd /var/service/
 
@@ -65,3 +65,20 @@ nano ~/.config/sway/config
 mkdir -p ~/.config/waybar
 cp /etc/xdg/waybar/config ~/.config/waybar/
 cp /etc/xdg/waybar/style.css ~/.config/waybar/
+
+
+//More polkit fuckery for using seatd instead of elogind(who could have expected?)
+sudo mkdir -p /etc/polkit-1/rules.d
+sudo tee /etc/polkit-1/rules.d/10-udisks2.rules << 'EOF'
+polkit.addRule(function(action, subject) {
+    if ((action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
+         action.id == "org.freedesktop.udisks2.filesystem-mount" ||
+         action.id == "org.freedesktop.udisks2.encrypted-unlock" ||
+         action.id == "org.freedesktop.udisks2.eject-media" ||
+         action.id == "org.freedesktop.udisks2.power-off-drive") &&
+        subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});
+EOF
+
