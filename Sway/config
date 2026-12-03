@@ -259,3 +259,16 @@ exec pipewire
 exec wireplumber
 exec pipewire-pulse
 
+# touchpad for my laptop
+#input "1267:12821:ELAN0524:01_04F3:3215_Touchpad" {
+#    accel_profile adaptive
+#    click_method button_areas
+#    dwt disabled
+#    natural_scroll enabled
+#    scroll_method two_finger
+#    tap enabled
+#}
+
+exec /usr/libexec/lxqt-policykit-agent
+
+
