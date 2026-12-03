@@ -4,10 +4,15 @@ sudo xbps-install -S swayfx swaybg swayidle swaylock waybar foot wl-clipboard gr
 sudo ln -s /etc/sv/NetworkManager /var/service/
 sudo xbps-install -S pipewire wireplumber pipewire-pulse pavucontrol alsa-pipewire alsa-utils easyeffects
 
+//Polkit
+sudo xbps-install -S polkit lxqt-policykit
+
+sudo ln -s /etc/sv/polkitd /var/service/
+
 //Workflow
-sudo xbps-install -S git   //git for my workflow
-sudo xbps-install -S syncthing //syncthing for my workflow
-sudo xbps-install -S libreoffice
+sudo xbps-install -S git          //git for my workflow
+sudo xbps-install -S syncthing    //syncthing for my workflow
+sudo xbps-install -S libreoffice  //basic set of office software
 
 //OBS studio
 sudo xbps-install -S xdg-desktop-portal-wlr
@@ -18,7 +23,7 @@ nano ~/.config/xdg-desktop-portal/sway-portals.conf
 default=wlr
 
 //Unzip is needed
-sudo xbps-install -S unzip zip //Forgot zip command
+sudo xbps-install -S unzip zip        //Forgot zip command
 //sudo xbps-install void-repo-nonfree //repo with non foss stuff, for stuff like steam
 sudo ln -s /etc/sv/seatd /var/service/
 sudo sv up seatd
