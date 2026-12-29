@@ -269,4 +269,6 @@ exec pipewire-pulse
 #    tap enabled
 #}
 
+client.focused #EEF9FD #EEF9FD #000000 #EEF9FD #EEF9FD
+
 
